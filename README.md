@@ -18,7 +18,6 @@ If it fails, we diagnose before doing anything else.
 | KG alignment              | Direct                         | Limited                    |
 | Size                      | 5 lines, ~300 patches          | 67 lines, ~28k patches     |
 | Format                    | IEEE float (simple)            | IBM float (TGS-specific)   |
-| Expert review             | Antoine knows this region      | Less prior knowledge       |
 | Processing                | Single vintage                 | Two vintages, more variation |
 
 **Logic:** if the SFM cannot separate visually obvious patch types on the
