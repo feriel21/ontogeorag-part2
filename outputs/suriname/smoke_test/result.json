@@ -1,0 +1,36 @@
+{
+  "backend": "vit_mae",
+  "checkpoint": null,
+  "n_patches": 20,
+  "categories": [
+    "chaotic",
+    "deep_noise",
+    "layered",
+    "transparent"
+  ],
+  "category_counts": {
+    "chaotic": 5,
+    "deep_noise": 5,
+    "layered": 5,
+    "transparent": 5
+  },
+  "embedding_dim": 768,
+  "within_category_similarity": {
+    "chaotic": 0.9933515548706054,
+    "deep_noise": 0.9934248924255371,
+    "layered": 0.9898351669311524,
+    "transparent": 0.9939300537109375
+  },
+  "between_category_similarity": {
+    "chaotic__deep_noise": 0.9791872501373291,
+    "chaotic__layered": 0.9821940660476685,
+    "chaotic__transparent": 0.9913862347602844,
+    "deep_noise__layered": 0.9740285277366638,
+    "deep_noise__transparent": 0.9792009592056274,
+    "layered__transparent": 0.9866933226585388
+  },
+  "mean_within": 0.9926354169845581,
+  "mean_between": 0.9821150600910187,
+  "block_score": 0.010520356893539473,
+  "nn_category_match_rate": 0.9
+}

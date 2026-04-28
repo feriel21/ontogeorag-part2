@@ -1,0 +1,30 @@
+# Suriname dataset config (bmfza4-5 survey, IFPEN, 5 lines).
+# Use this for the smoke test and the full Solution-A pipeline on Suriname.
+
+run_name: "suriname_smoketest_v1"
+random_seed: 42
+
+paths:
+  raw_dir: "data"                     # 5 Suriname files directly here
+  patches_dir: "outputs/suriname/patches"
+  smoke_dir: "outputs/suriname/smoke_test"
+  models_dir: "models"
+
+segy:
+  glob_pattern: "bmfza4-5_*"          # matches bmfza4-5_fin_mig_785098_Inline_*
+  expected_dt_ms: 4.0
+
+preprocess:
+  twt_min_ms: 0
+  twt_max_ms: 3500
+  patch_time_samples: 224
+  patch_traces: 224
+  normalization: "percentile_99"
+  apply_agc: false
+
+encoder:
+  backend: "sfm"
+  sfm_checkpoint_path: "models/sfm_vit_base.pth"
+  fallback_hf_model: "facebook/vit-mae-base"
+  batch_size: 8
+  l2_normalize: true

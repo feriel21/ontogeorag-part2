@@ -1,0 +1,11 @@
+# Ignore massive data and model weights
+data/
+models/
+venv/
+*.pth
+*.segy
+*.sgy
+
+# Keep outputs and scripts
+!outputs/
+!src/

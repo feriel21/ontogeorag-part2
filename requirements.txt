@@ -1,0 +1,25 @@
+# Core seismic I/O
+segyio>=1.9,<2.0
+numpy>=1.24,<2.0
+scipy>=1.10
+
+# Foundation model + tensor ops
+# Note: install torch with the right CUDA build for your cluster.
+# On convergence with CUDA 12.x:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+torch>=2.1
+transformers>=4.40
+
+# Patch storage
+h5py>=3.8
+
+# Visualization
+matplotlib>=3.7
+
+# Config
+pyyaml>=6.0
+
+# CLI / logging
+click>=8.1
+loguru>=0.7
+tqdm>=4.66

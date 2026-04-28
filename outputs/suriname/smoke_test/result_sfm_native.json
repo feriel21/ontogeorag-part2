@@ -1,0 +1,36 @@
+{
+  "backend": "sfm_native",
+  "checkpoint": "models/SFM-Base.pth",
+  "n_patches": 20,
+  "categories": [
+    "chaotic",
+    "deep_noise",
+    "layered",
+    "transparent"
+  ],
+  "category_counts": {
+    "chaotic": 5,
+    "deep_noise": 5,
+    "layered": 5,
+    "transparent": 5
+  },
+  "embedding_dim": 768,
+  "within_category_similarity": {
+    "chaotic": 0.9943342208862305,
+    "deep_noise": 0.9951475143432618,
+    "layered": 0.9921329498291016,
+    "transparent": 0.9915253639221191
+  },
+  "between_category_similarity": {
+    "chaotic__deep_noise": 0.956014096736908,
+    "chaotic__layered": 0.9826780557632446,
+    "chaotic__transparent": 0.9824573993682861,
+    "deep_noise__layered": 0.9401969313621521,
+    "deep_noise__transparent": 0.9369471073150635,
+    "layered__transparent": 0.9777011275291443
+  },
+  "mean_within": 0.9932850122451782,
+  "mean_between": 0.9626657863457998,
+  "block_score": 0.030619225899378377,
+  "nn_category_match_rate": 0.9
+}

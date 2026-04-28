@@ -1,0 +1,25 @@
+{
+  "backend": "sfm_native",
+  "checkpoint": "models/SFM-Base.pth",
+  "n_patches": 12,
+  "categories": [
+    "deep_noise",
+    "layered"
+  ],
+  "category_counts": {
+    "deep_noise": 6,
+    "layered": 6
+  },
+  "embedding_dim": 768,
+  "within_category_similarity": {
+    "deep_noise": 0.9950162251790364,
+    "layered": 0.9932234446207683
+  },
+  "between_category_similarity": {
+    "deep_noise__layered": 0.9389308094978333
+  },
+  "mean_within": 0.9941198348999023,
+  "mean_between": 0.9389308094978333,
+  "block_score": 0.05518902540206905,
+  "nn_category_match_rate": 1.0
+}

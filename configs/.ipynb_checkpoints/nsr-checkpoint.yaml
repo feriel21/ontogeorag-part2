@@ -1,0 +1,31 @@
+# NSR dataset config (TGS NSR09 + NSR10, 67 lines).
+# Use this AFTER the Suriname smoke test passes. Not for the first smoke test.
+
+run_name: "nsr_v1"
+random_seed: 42
+
+paths:
+  raw_dir: "0_2D"                     # 67 NSR files directly here
+  patches_dir: "outputs/nsr/patches"
+  smoke_dir: "outputs/nsr/smoke_test"
+  models_dir: "models"
+
+segy:
+  # Matches both NSR09 and NSR10. To process them separately use NSR09-* / NSR10-*
+  glob_pattern: "NSR*-PRCMIG*"
+  expected_dt_ms: 4.0
+
+preprocess:
+  twt_min_ms: 0
+  twt_max_ms: 3500
+  patch_time_samples: 224
+  patch_traces: 224
+  normalization: "percentile_99"
+  apply_agc: false
+
+encoder:
+  backend: "sfm"
+  sfm_checkpoint_path: "models/sfm_vit_base.pth"
+  fallback_hf_model: "facebook/vit-mae-base"
+  batch_size: 8
+  l2_normalize: true

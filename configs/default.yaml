@@ -1,0 +1,42 @@
+# Default config for the smoke test and downstream pipeline.
+# All numerical choices are documented inline.
+
+run_name: "suriname_smoketest_v1"
+random_seed: 42
+
+paths:
+  raw_dir: "data"
+  patches_dir: "data/patches"
+  smoke_dir: "data/smoke_test"
+  models_dir: "models"
+
+# -----------------------------------------------------------------------------
+# Suriname-specific. NSR will use a separate config.
+# -----------------------------------------------------------------------------
+segy:
+  glob_pattern: "bmfza4-5_*"
+  expected_dt_ms: 4.0
+
+# -----------------------------------------------------------------------------
+# Preprocessing — must match what the full pipeline will use later.
+# Smoke-test patches go through the same code path so results transfer.
+# -----------------------------------------------------------------------------
+preprocess:
+  twt_min_ms: 0
+  twt_max_ms: 3500           # below 3500 ms is migration noise
+  patch_time_samples: 224    # 224 samples × 4 ms = 896 ms vertical extent
+  patch_traces: 224          # 224 traces × 25 m = 5600 m horizontal
+  normalization: "percentile_99"  # subtract median, divide by p99(|x|)
+  apply_agc: false           # AGC destroys amplitude contrast (deliberate)
+
+# -----------------------------------------------------------------------------
+# Encoder
+# -----------------------------------------------------------------------------
+encoder:
+  # "sfm" requires a checkpoint file; "vit_mae" is the development stand-in.
+  # For the actual smoke test, set this to "sfm" once you have the checkpoint.
+  backend: "sfm"
+  sfm_checkpoint_path: "models/sfm_vit_base.pth"
+  fallback_hf_model: "facebook/vit-mae-base"
+  batch_size: 8
+  l2_normalize: true

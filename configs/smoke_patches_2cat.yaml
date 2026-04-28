@@ -1,0 +1,80 @@
+# Sanity-check smoke test: two unambiguous categories only.
+#
+# If the SFM cannot separate layered shelf from deep migration noise,
+# the encoder has a real problem. If it CAN separate these but failed
+# on the 4-category test, the chaotic/transparent labels were the issue.
+
+categories:
+  # ---- Layered shelf ----
+  - category: "layered"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 300
+    sample_start: 100
+    notes: "Shallow shelf, clearly horizontal reflectors"
+
+  - category: "layered"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 500
+    sample_start: 100
+    notes: "Same shelf zone, different lateral position"
+
+  - category: "layered"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 700
+    sample_start: 200
+    notes: "Slightly deeper, still layered shelf"
+
+  - category: "layered"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 400
+    sample_start: 250
+    notes: "Layered, ~1000 ms TWT"
+
+  - category: "layered"
+    line: "bmfza4-5_fin_mig_785098 Inline 2250 [2D Converted] 1"
+    trace_start: 350
+    sample_start: 100
+    notes: "Cross-line check"
+
+  - category: "layered"
+    line: "bmfza4-5_fin_mig_785098 Inline 2260 [2D Converted] 1"
+    trace_start: 400
+    sample_start: 150
+    notes: "Cross-line check, alt position"
+
+  # ---- Deep migration noise ----
+  - category: "deep_noise"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 500
+    sample_start: 1500
+    notes: "Deep zone, no coherent reflectors"
+
+  - category: "deep_noise"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 800
+    sample_start: 1700
+    notes: "Even deeper, noise texture"
+
+  - category: "deep_noise"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 1000
+    sample_start: 1600
+    notes: "Lateral position varies"
+
+  - category: "deep_noise"
+    line: "bmfza4-5_fin_mig_785098 Inline 2250 [2D Converted] 1"
+    trace_start: 700
+    sample_start: 1500
+    notes: "Cross-line consistency"
+
+  - category: "deep_noise"
+    line: "bmfza4-5_fin_mig_785098 Inline 2260 [2D Converted] 1"
+    trace_start: 600
+    sample_start: 1700
+    notes: "Cross-line check"
+
+  - category: "deep_noise"
+    line: "bmfza4-5_fin_mig_785098 Inline 2295 [2D Converted] 1"
+    trace_start: 800
+    sample_start: 1600
+    notes: "Different inline (875 m off)"

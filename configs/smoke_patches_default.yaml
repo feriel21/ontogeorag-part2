@@ -1,0 +1,156 @@
+# Curated smoke-test patches for the SFM pass/fail gate.
+#
+# IMPORTANT — read this before using:
+# These coordinates were initially picked from a single inline image and have
+# NOT been visually verified by an expert. The "layered" and "deep_noise"
+# categories are unambiguous; "chaotic" and "transparent" are MUCH harder to
+# distinguish from coordinate-based selection alone, because both occur in
+# slope/basin zones with similar ambient geometry.
+#
+# Recommended workflow on the cluster:
+#   1. Run scripts/02_extract_smoke_patches.py with this YAML.
+#   2. Open data/smoke_test/patches_grid.png.
+#   3. Inspect each patch. If a "transparent" patch shows clear dipping
+#      reflectors instead of low-amplitude texture, REPLACE it with another
+#      coordinate that you verify visually using
+#      scripts/01_browse_for_smoke_patches.py.
+#   4. Re-run step 2.
+#
+# The point of the smoke test is to verify the SFM separates VISUALLY DISTINCT
+# categories. If the human labels themselves are ambiguous, the smoke test
+# becomes uninformative. Your visual judgment > my coordinate guesses.
+#
+# Trace index reminder (Inline_2240):
+#   - Live traces start ~241 (dead-CDP zone in 0..241)
+#   - Live traces end at 1731
+#   - Patch with trace_start=300 covers traces 300-523 inclusive
+#   - Sample 0 = TWT 0 ms; sample 250 = 1000 ms; sample 875 = 3500 ms
+#
+# These coordinates are starting points. You should still visually verify each
+# patch using scripts/01_browse_for_smoke_patches.py if you want certainty.
+
+categories:
+
+  # ---- Layered shelf: continuous sub-horizontal reflectors at shallow times ----
+  - category: "layered"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 300
+    sample_start: 100
+    notes: "Shallow shelf, well-imaged horizontal reflectors"
+
+  - category: "layered"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 500
+    sample_start: 100
+    notes: "Same shelf zone, different lateral position"
+
+  - category: "layered"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 700
+    sample_start: 200
+    notes: "Slightly deeper, still layered shelf"
+
+  - category: "layered"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 400
+    sample_start: 250
+    notes: "Layered, ~1000 ms TWT"
+
+  - category: "layered"
+    line: "bmfza4-5_fin_mig_785098 Inline 2250 [2D Converted] 1"
+    trace_start: 350
+    sample_start: 100
+    notes: "Cross-line check: layered should look like Inline_2240"
+
+  # ---- Chaotic / MTD-candidate: disrupted internal reflectors on slope/basin ----
+  - category: "chaotic"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 800
+    sample_start: 500
+    notes: "Slope zone, ~2000 ms, candidate MTD"
+
+  - category: "chaotic"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 1000
+    sample_start: 600
+    notes: "Disrupted reflectors near shelf break"
+
+  - category: "chaotic"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 1200
+    sample_start: 550
+    notes: "Slope basin, candidate MTD body"
+
+  - category: "chaotic"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 900
+    sample_start: 700
+    notes: "Deeper slope, ~2800 ms"
+
+  - category: "chaotic"
+    line: "bmfza4-5_fin_mig_785098 Inline 2250 [2D Converted] 1"
+    trace_start: 1000
+    sample_start: 600
+    notes: "Cross-line check: chaotic should look like Inline_2240"
+
+  # ---- Transparent: low-amplitude zones (typical of upper MTD facies) ----
+  - category: "transparent"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 1100
+    sample_start: 450
+    notes: "Low-amplitude zone above slope-basin MTD"
+
+  - category: "transparent"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 1300
+    sample_start: 500
+    notes: "Transparent facies, deeper slope"
+
+  - category: "transparent"
+    line: "bmfza4-5_fin_mig_785098 Inline 2260 [2D Converted] 1"
+    trace_start: 1100
+    sample_start: 450
+    notes: "Cross-line check: transparent zones"
+
+  - category: "transparent"
+    line: "bmfza4-5_fin_mig_785098 Inline 2295 [2D Converted] 1"
+    trace_start: 1100
+    sample_start: 500
+    notes: "Different inline (875 m off) — should still cluster"
+
+  - category: "transparent"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 1400
+    sample_start: 600
+    notes: "Lateral position check"
+
+  # ---- Deep noise: below 3500 ms, migration noise dominant ----
+  - category: "deep_noise"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 500
+    sample_start: 1500
+    notes: "Deep zone, noise-dominated, no coherent reflectors"
+
+  - category: "deep_noise"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 800
+    sample_start: 1700
+    notes: "Even deeper, classic migration-noise texture"
+
+  - category: "deep_noise"
+    line: "bmfza4-5_fin_mig_785098 Inline 2240 [2D Converted] 1"
+    trace_start: 1000
+    sample_start: 1600
+    notes: "Deep zone, lateral position varies"
+
+  - category: "deep_noise"
+    line: "bmfza4-5_fin_mig_785098 Inline 2250 [2D Converted] 1"
+    trace_start: 700
+    sample_start: 1500
+    notes: "Cross-line consistency on deep noise"
+
+  - category: "deep_noise"
+    line: "bmfza4-5_fin_mig_785098 Inline 2260 [2D Converted] 1"
+    trace_start: 600
+    sample_start: 1700
+    notes: "Cross-line consistency, alternative inline"
